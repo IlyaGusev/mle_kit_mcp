@@ -41,6 +41,8 @@ def llm_proxy_local() -> str:
 
     api_key = settings.OPENROUTER_API_KEY
     assert api_key, "Set OPENROUTER_API_KEY in the environment before starting the proxy."
+    base_url = settings.OPENROUTER_BASE_URL
+    assert base_url, "Set OPENROUTER_BASE_URL in the environment before starting the proxy."
 
     _write_proxy_script(get_workspace_dir() / OUTPUT_SCRIPT_FILE_NAME)
 
@@ -51,6 +53,7 @@ def llm_proxy_local() -> str:
     chosen_port = random.randint(5000, 6000)
     launch_cmd = (
         f"OPENROUTER_API_KEY='{api_key}' "
+        f"OPENROUTER_BASE_URL='{base_url}' "
         f"nohup python {OUTPUT_SCRIPT_FILE_NAME} "
         f"--host 127.0.0.1 --port {chosen_port} "
         f"> llm_proxy.log 2>&1 "
@@ -91,6 +94,8 @@ def llm_proxy_remote() -> str:
 
     api_key = settings.OPENROUTER_API_KEY
     assert api_key, "Set OPENROUTER_API_KEY in the environment before starting the proxy."
+    base_url = settings.OPENROUTER_BASE_URL
+    assert base_url, "Set OPENROUTER_BASE_URL in the environment before starting the proxy."
 
     instance = _remote_get_instance()
     script_path = get_workspace_dir() / OUTPUT_SCRIPT_FILE_NAME
@@ -103,6 +108,7 @@ def llm_proxy_remote() -> str:
 
     launch_cmd = (
         f"OPENROUTER_API_KEY='{api_key}' "
+        f"OPENROUTER_BASE_URL='{base_url}' "
         f"nohup python {OUTPUT_SCRIPT_FILE_NAME} "
         f"--host 127.0.0.1 --port {chosen_port} "
         f"> openrouter_proxy.log 2>&1 "
